@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>3D Mannequin Closet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #000;
+            color: #000;
+            margin: 0;
+            padding: 0;
+        }
+
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background: #fff;
+        }
+
+        /* Header */
+        .header {
+            background: #000;
+            color: white;
+            padding: 20px 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .header button {
+            padding: 10px 20px;
+            border: 1px solid #fff;
+            border-radius: 4px;
+            background: transparent;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .header button:hover {
+            background: #fff;
+            color: #000;
+            box-shadow: 0 4px 12px rgba(255,255,255,0.15);
+        }
+
+        .header button:active {
+            transform: scale(0.98);
+        }
+
+        /* Main content */
+        .content {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        /* Left sidebar - Controls */
+        .sidebar {
+            width: 100%;
+            background: #f9f9f9;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 20px;
+            display: flex;
+            flex-direction: row;
+            gap: 24px;
+            align-items: flex-start;
+            overflow-x: auto;
+            min-height: auto;
+            flex-wrap: wrap;
+        }
+
+        .sidebar-section {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .sidebar-section h3 {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #000;
+            letter-spacing: 1px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            font-weight: 500;
+            color: #333;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-group input {
+            padding: 11px 14px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            font-family: 'Poppins', sans-serif;
+            background: #fff;
+            color: #000;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #000;
+            box-shadow: 0 0 0 2px rgba(0,0,0,0.05);
+        }
+
+        .btn {
+            padding: 12px 16px;
+            border: none;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-primary {
+            background: #000;
+            color: white;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: #1a1a1a;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        /* Outfit Options */
+        .outfit-options {
+            width: 100%;
+            background: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 16px 24px;
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            align-items: center;
+        }
+
+        .outfit-options button {
+            padding: 10px 20px;
+            border: 1px solid #000;
+            border-radius: 4px;
+            background: #fff;
+            color: #000;
+            font-size: 13px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .outfit-options button:hover {
+            background: #000;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .outfit-options button:active {
+            transform: scale(0.98);
+        }
+
+        /* Outfit Options Scrollbar */
+        .outfit-options::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .outfit-options::-webkit-scrollbar-track {
+            background: #f5f5f5;
+        }
+
+        .outfit-options::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 2px;
+        }
+
+        .outfit-options::-webkit-scrollbar-thumb:hover {
+            background: #999;
+        }
+
+        .model-container {
+            position: relative;
+            background: #f5f5f5;
+            border-top: 1px solid #e0e0e0;
+            border-bottom: 1px solid #e0e0e0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 400px;
+            flex-shrink: 0;
+        }
+
+        model-viewer {
+            width: 100%;
+            height: 100%;
+            pointer-events: auto;
+        }
+
+        /* Tablet responsive (481px - 768px) */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                border-bottom: 1px solid #e0e0e0;
+                padding: 14px;
+                flex-direction: row;
+                gap: 16px;
+                overflow-x: auto;
+                flex-wrap: wrap;
+            }
+
+            .sidebar-section {
+                gap: 8px;
+                min-width: 150px;
+            }
+
+            .sidebar-section h3 {
+                font-size: 10px;
+            }
+
+            .form-group input {
+                font-size: 13px;
+                padding: 9px 11px;
+            }
+
+            .model-container {
+                height: 350px;
+            }
+        }
+
+        /* Mobile responsive (320px - 480px) */
+        @media (max-width: 480px) {
+            .header {
+                padding: 16px 16px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .header button {
+                padding: 8px 14px;
+                font-size: 11px;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 12px;
+                gap: 8px;
+                overflow-x: auto;
+                min-height: auto;
+                flex-wrap: wrap;
+            }
+
+            .sidebar-section {
+                gap: 6px;
+                min-width: 140px;
+            }
+
+            .sidebar-section h3 {
+                font-size: 9px;
+            }
+
+            .form-group input {
+                font-size: 12px;
+                padding: 8px 10px;
+            }
+
+            .btn {
+                padding: 10px 12px;
+                font-size: 12px;
+            }
+
+            .model-container {
+                height: 300px;
+            }
+
+            .closet-grid {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            }
+        }
+
+        /* Small phones (320px - 375px) */
+        @media (max-width: 375px) {
+            .header h1 {
+                font-size: 20px;
+            }
+
+            .sidebar {
+                max-height: 120px;
+                padding: 10px;
+            }
+
+            .sidebar-section h3 {
+                font-size: 8px;
+            }
+
+            .form-group input {
+                font-size: 11px;
+                padding: 7px 9px;
+            }
+        }
+
+        /* Scrollbar styling */
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: #f5f5f5;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 3px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb:hover {
+            background: #999;
+        }
+
+        /* Closet Section */
+        .closet-container {
+            background: #fff;
+            padding: 20px 24px;
+            border-top: 1px solid #e0e0e0;
+            flex: 0 0 auto;
+        }
+
+        .closet-container h3 {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #000;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .closet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 12px;
+            overflow-y: visible;
+        }
+
+        .closet-item {
+            background: #f5f5f5;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid #e0e0e0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .closet-item:hover {
+            box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+            transform: translateY(-4px);
+            border-color: #000;
+        }
+
+        .closet-item-image {
+            width: 100%;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #e0e0e0 0%, #f0f0f0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: 300;
+            color: #999;
+            overflow: hidden;
+        }
+
+        .closet-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .closet-item-info {
+            padding: 10px;
+            text-align: left;
+        }
+
+        .closet-item-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: #000;
+            margin-bottom: 4px;
+            font-family: 'Poppins', sans-serif;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .closet-item-price {
+            font-size: 11px;
+            color: #666;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .closet-grid::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .closet-grid::-webkit-scrollbar-track {
+            background: #f5f5f5;
+        }
+
+        .closet-grid::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 3px;
+        }
+
+        .closet-grid::-webkit-scrollbar-thumb:hover {
+            background: #999;
+        }
+
+        /* Mobile Closet */
+        @media (max-width: 768px) {
+            .closet-container {
+                padding: 16px;
+            }
+
+            .closet-grid {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+                gap: 12px;
+                max-height: 180px;
+            }
+
+            .closet-item-image {
+                font-size: 36px;
+            }
+
+            .closet-item-info {
+                padding: 8px;
+            }
+
+            .closet-item-name {
+                font-size: 11px;
+            }
+
+            .closet-item-price {
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>CLOSET</h1>
+            <button>View Closet</button> 
+        </div>
+
+        <div class="outfit-options">
+            <button>Outfit 1</button>
+            <button>Outfit 2</button>
+            <button>Outfit 3</button>
+            <button>Outfit 4</button>
+        </div>
+
+            <!-- Right Side - Model Viewer -->
+            <div class="model-container">
+                <model-viewer src="model.glb" alt="3D Mannequin" auto-rotate camera-controls ar ar-modes="webxr scene-viewer quick-look"></model-viewer>
+            </div>
+
+            <!-- Content Area -->
+        <div class="content">
+            <!-- Left Sidebar - Controls -->
+            <div class="sidebar">
+                <div class="sidebar-section">
+                    <h3>Body Measurements</h3>
+                    <div class="form-group">
+                        <label>Height (cm)</label>
+                        <input type="number" value="180" min="140" max="220" placeholder="Height">
+                    </div>
+                    <div class="form-group">
+                        <label>Shoulder Width (cm)</label>
+                        <input type="number" value="42" min="30" max="60" placeholder="Shoulder">
+                    </div>
+                    <div class="form-group">
+                        <label>Chest Circumference (cm)</label>
+                        <input type="number" value="100" min="70" max="140" placeholder="Chest">
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>Actions</h3>
+                    <button class="btn btn-primary">Reset Model</button>
+                </div>
+
+                
+            </div>
+
+            <!-- Closet Section -->
+            <div class="closet-container">
+                <h3>My Closet</h3>
+                <div class="closet-grid">
+                    <div class="closet-item">
+                        <div class="closet-item-info">
+                            <div class="closet-item-name">Black T-Shirt</div>
+                            <img src="yellow-shirt.png" alt="Yellow Shirt" />
+                        </div>
+                    </div>
+
+                    <div class="closet-item">
+                        <div class="closet-item-info">
+                            <div class="closet-item-name">Blue Shirt</div>
+                            <img src="blue-shirt.png" alt="Blue Shirt" />
+                        </div>
+                    </div>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+</body>
+</html>
